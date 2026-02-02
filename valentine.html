@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Valentine ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3a5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    h1 {
+      color: #e6005c;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    #yes {
+      background: #ff3366;
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.15);
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #e6005c;
+      display: none;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-900px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Optional Bollywood music -->
+  <audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <p>
+      Tum meri life ki heroine ho…<br>
+      Mere har scene mein sirf tum ho…<br><br>
+      Toh bolo… mere saath forever rahogi? ❤️
+    </p>
+
+    <button id="yes">YES 💕</button>
+    <button id="no">NO 😢</button>
+
+    <div id="message">
+      Yayyyy!! 💍❤️<br>
+      Ab toh picture abhi baaki hai meri jaan 🎬✨
+    </div>
+  </div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("message");
+
+// Move NO button
+function move() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", move);
+noBtn.addEventListener("click", move);
+
+// YES click
+yesBtn.onclick = () => {
+  msg.style.display = "block";
+  hearts();
+};
+
+// floating hearts
+function hearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.innerHTML = "❤️";
+    h.className = "heart";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (20 + Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },200);
+}
+</script>
+
+</body>
+</html>
